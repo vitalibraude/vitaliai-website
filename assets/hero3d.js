@@ -6,7 +6,8 @@ const stage = document.querySelector('[data-hero3d]');
 if (stage) init(stage);
 
 function init(stage) {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Motion is on unless the visitor presses "Stop Animations" in the site's accessibility menu.
+  const paused = () => document.body.classList.contains('a11y-no-animations');
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
@@ -128,7 +129,7 @@ function init(stage) {
     const options = edges.filter(([x, y]) => x === a || y === a);
     const [x, y] = options[Math.floor(Math.random() * options.length)] || edges[0];
     const b = x === a ? y : x;
-    return { a, b, t: Math.random(), speed: 0.35 + Math.random() * 0.5 };
+    return { a, b, t: Math.random(), speed: 0.6 + Math.random() * 0.7 };
   }
 
   // ---- Interaction ----
@@ -159,10 +160,12 @@ function init(stage) {
     pointer.x += (pointer.tx - pointer.x) * 0.05;
     pointer.y += (pointer.ty - pointer.y) * 0.05;
     const scroll = Math.min(1, scrollY / innerHeight);
-    world.rotation.y = -0.4 + t * 0.08 + pointer.x * 0.35 + scroll * 0.9;
-    world.rotation.x = 0.35 + pointer.y * 0.2 + scroll * 0.25;
-    core.rotation.x = t * 0.15;
-    core.rotation.y = -t * 0.22;
+    world.rotation.y = -0.4 + t * 0.22 + pointer.x * 0.45 + scroll * 0.9;
+    world.rotation.x = 0.35 + Math.sin(t * 0.35) * 0.12 + pointer.y * 0.25 + scroll * 0.25;
+    world.position.y = Math.sin(t * 0.8) * 0.08;
+    core.rotation.x = t * 0.4;
+    core.rotation.y = -t * 0.55;
+    rings.forEach((ring, k) => { ring.rotation.z += dt * (k ? -0.15 : 0.2); });
     const breathe = 1 + Math.sin(t * 1.4) * 0.04;
     glow.scale.set(4.2 * breathe, 4.2 * breathe, 1);
     rings.forEach((ring) => {
@@ -182,19 +185,22 @@ function init(stage) {
     pulseGeo.attributes.position.needsUpdate = true;
     renderer.render(scene, camera);
   }
+  let T = 0;
   function loop() {
-    if (running || reduce) return;
+    if (running) return;
     running = true;
     clock.getDelta();
     const tick = () => {
       if (!visible || document.hidden) { running = false; return; }
-      const dt = Math.min(clock.getDelta(), 0.05);
-      frame(dt, clock.elapsedTime);
+      const raw = Math.min(clock.getDelta(), 0.05);
+      const dt = paused() ? 0 : raw;
+      T += dt;
+      frame(dt, T);
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }
-  if (reduce) { frame(0, 2); } else { loop(); }
+  loop();
 }
 
 function makeDotTexture() {

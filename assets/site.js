@@ -15,7 +15,8 @@
     el.textContent = new Date().getFullYear();
   });
 
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Motion stays on unless the visitor chose "Stop Animations" in the accessibility menu.
+  var reduce = (function () { try { return JSON.parse(localStorage.getItem('a11y_state') || '{}').animations === false; } catch (e) { return false; } })();
   var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   // Header gets a stronger surface once the page scrolls
