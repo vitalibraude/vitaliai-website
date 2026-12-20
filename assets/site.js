@@ -1,4 +1,4 @@
-/* myAI — shared site script: mobile menu + one form handler for the whole site. */
+/* vitaliAI — shared site script: mobile menu + one form handler for the whole site. */
 (function () {
   // Mobile menu
   var header = document.querySelector('.site-header');

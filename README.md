@@ -1,6 +1,6 @@
 # aoeua.com
 
-Static website for **myAI**: websites, SEO and AI automation for small businesses.
+Static website for **vitaliAI**: AI process implementation for traditional businesses, plus websites and SEO.
 Served by GitHub Pages from the `main` branch (custom domain in `CNAME`).
 
 ## Structure

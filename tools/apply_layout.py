@@ -1,4 +1,4 @@
-"""Apply the shared myAI header + footer to every public page.
+"""Apply the shared vitaliAI header + footer to every public page.
 
 Usage (from the site folder):  python tools/apply_layout.py
 
@@ -56,7 +56,7 @@ def header(prefix, page):
         "<!--HEADER-->\n"
         '<header class="site-header">\n'
         '  <div class="sh-inner">\n'
-        f'    <a class="sh-brand" href="{prefix}index.html">my<span>AI</span></a>\n'
+        f'    <a class="sh-brand" href="{prefix}index.html">vitali<span>AI</span></a>\n'
         '    <nav aria-label="Main">\n'
         '      <ul class="sh-links">\n        ' + "\n        ".join(items) + "\n"
         "      </ul>\n"
@@ -73,7 +73,7 @@ def footer(p):
 <footer class="site-footer">
   <div class="sf-inner">
     <div class="sf-about">
-      <div class="sf-brand">my<span>AI</span></div>
+      <div class="sf-brand">vitali<span>AI</span></div>
       <p>We bring AI into the everyday processes of traditional businesses, from clinics and restaurants to manufacturers and professional firms.</p>
       <p><a href="mailto:info@aoeua.com">info@aoeua.com</a></p>
     </div>
@@ -106,7 +106,7 @@ def footer(p):
     </div>
   </div>
   <div class="sf-legal">
-    <span>&copy; <span data-year>2026</span> myAI &middot; aoeua.com</span>
+    <span>&copy; <span data-year>2026</span> vitaliAI &middot; aoeua.com</span>
     <span>Questions? <a href="mailto:info@aoeua.com">info@aoeua.com</a></span>
   </div>
 </footer>
