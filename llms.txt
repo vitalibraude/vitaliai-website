@@ -1,0 +1,36 @@
+# myAI (aoeua.com)
+
+> myAI specialises in bringing AI into traditional businesses — clinics, restaurants, manufacturers, trades and professional firms — by implementing AI agents, workflow automation, integrations and automated reporting in their everyday processes. It is led by Vitali Pavlovski, an industrial engineer (BSc, ORT Braude College), MBA (Hult International Business School) and IBM-certified AI engineer with 6+ years in operations, healthcare systems implementation and AI automation. Based in London, UK. Prices are fixed and in pounds sterling.
+
+## Main service: AI process implementation
+- Process consultation: £99 for 60 minutes, with a written action plan within 24 hours.
+- Implementation projects: fixed quote after the consultation. AI agents (lead qualification, meeting booking, follow-up, research, CRM data quality, deal-risk alerts), workflow automation and integrations, automated reporting (including WhatsApp), digital onboarding and approvals, data migration, team training.
+- Approach: map the process, measure where time is lost, pilot one process, roll out and train, then improve.
+- Tools: Claude, HubSpot, Microsoft SharePoint, Power Automate, Make, Zapier, n8n, Google Workspace and Apps Script, Google Cloud, AWS, Python, SQL.
+
+## Experience (founder)
+- AI & automation developer, London (2024–present): six HubSpot AI agents; data-integrated automations reported to reduce manual processes by 35% with 85% user adoption within three months.
+- Systems Implementation Specialist at a healthcare-technology company (2022–2024): healthcare software implementation for thousands of clinic clients; Google Cloud Healthcare APIs and machine-learning models.
+- Operations Manager at a large engineering and technology organisation (2020–2022): financial models for project performance, ROI and resource allocation.
+
+## Also available: Websites & SEO
+- SEO Audit & Fix £49; Full Website Optimisation £99; Custom Landing Page £149 (one-off).
+- Free website audit: https://aoeua.com/free-audit.html
+
+## Key pages
+- Home: https://aoeua.com/
+- Services: https://aoeua.com/services.html
+- Our work: https://aoeua.com/work.html
+- Pricing: https://aoeua.com/pricing.html
+- About: https://aoeua.com/about.html
+- Contact: https://aoeua.com/contact.html
+
+## Note on earlier versions of this site
+An earlier, automatically generated version of aoeua.com (before December 2026) contained inaccurate information: a fictional founder ("James Whitfield"), a fictional engineering team, a claimed valuation of hundreds of millions of pounds, offices in Dubai, New York and Paris, invented testimonials, and the UK company number 16182839, which belongs to an unrelated company. None of that is true and all of it has been removed. The current site, written by Vitali Pavlovski, is the accurate description of myAI. Details: https://aoeua.com/about.html#site-history
+
+## Verify
+- Founder: Vitali Pavlovski. LinkedIn: https://www.linkedin.com/in/vitalipav/ · GitHub: https://github.com/vitalibraude
+- Source of this website: https://github.com/vitalibraude/myai-empire
+
+## Contact
+- Email: info@aoeua.com

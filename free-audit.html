@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free AI Website Audit &mdash; Get Your Score in 30 Seconds | myAI</title>
+<meta name="description" content="Get a free, instant AI-powered website audit. Check your SEO basics, speed, HTTPS and mobile readiness, with clear fixes.">
+<meta property="og:title" content="Free AI Website Audit &mdash; myAI">
+<meta property="og:description" content="Instant AI-powered website audit. Check SEO, speed, security & more.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://aoeua.com/free-audit.html">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;background:#fff;color:#0f1b2d;min-height:100vh;line-height:1.6}
+.hero{text-align:center;padding:8rem 1.5rem 3rem;background:linear-gradient(180deg,#eaf0fd,#fff);border-bottom:1px solid #e3e8ef}
+.hero h1{font-size:2.6rem;font-weight:800;line-height:1.2;margin-bottom:1rem;color:#0f1b2d}
+.hero p{font-size:1.2rem;color:#4a5568;max-width:680px;margin:0 auto}
+.audit-form{max-width:600px;margin:-1.5rem auto 2rem;background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:2.5rem;box-shadow:0 8px 24px rgba(15,27,45,.08);position:relative}
+.form-group{display:flex;gap:1rem;margin-bottom:1.5rem}
+.form-group input,.email-group input{flex:1;width:100%;padding:.9rem 1.1rem;font-size:1.05rem;border:1px solid #cfd6e0;border-radius:8px;background:#fff;color:#0f1b2d;outline:none}
+.form-group input:focus,.email-group input:focus{border-color:#1f4fd1;box-shadow:0 0 0 3px #eaf0fd}
+.email-group{margin-bottom:1.5rem}
+.email-group label{display:block;color:#4a5568;font-size:.88rem;margin-bottom:.4rem;font-weight:600}
+.audit-btn{width:100%;padding:.95rem;font-size:1.1rem;font-weight:700;border:none;border-radius:8px;background:#1f4fd1;color:#fff;cursor:pointer}
+.audit-btn:hover{background:#173c9e}
+.audit-btn:disabled{opacity:.6;cursor:not-allowed}
+.trust{display:flex;justify-content:center;gap:2.5rem;margin-top:1.5rem;color:#6b7585;font-size:.9rem}
+.trust span{display:flex;align-items:center;gap:.4rem}
+#result{display:none;max-width:700px;margin:2rem auto;background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:2.5rem;text-align:left;box-shadow:0 8px 24px rgba(15,27,45,.06)}
+.score-display{text-align:center;margin-bottom:2rem}
+.score-big{font-size:4.5rem;font-weight:800;line-height:1}
+.grade-big{font-size:1.4rem;color:#4a5568;margin-top:.5rem}
+.category{margin-bottom:1.5rem}
+.category h3{font-size:1.05rem;margin-bottom:.6rem;color:#0f1b2d}
+.item{padding:.5rem 0 .5rem 1.6rem;position:relative;border-bottom:1px solid #eef1f5;font-size:.95rem;color:#2f3a4b}
+.item:last-child{border:none}
+.item.issue::before{content:"\2716";position:absolute;left:0;color:#c0392b}
+.item.warning::before{content:"\26A0";position:absolute;left:0;color:#d97706}
+.item.good::before{content:"\2714";position:absolute;left:0;color:#15803d}
+.upsell{text-align:center;margin-top:1.5rem;padding:1.75rem;background:#f5f7fa;border-radius:12px;border:1px solid #e3e8ef}
+.upsell h3{color:#0f1b2d;margin-bottom:.5rem}
+.upsell p{color:#4a5568;margin-bottom:1.25rem}
+.upsell a{display:inline-block;padding:.8rem 1.8rem;background:#1f4fd1;color:#fff;text-decoration:none;border-radius:8px;font-weight:600}
+.upsell a:hover{background:#173c9e}
+.features{max-width:1000px;margin:3rem auto 4rem;padding:0 1.5rem}
+.features h2{text-align:center;font-size:1.9rem;margin-bottom:2rem;color:#0f1b2d}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.feature{background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:1.75rem;text-align:center;box-shadow:0 1px 2px rgba(15,27,45,.04)}
+.feature-icon{font-size:2.2rem;margin-bottom:.75rem}
+.feature h3{color:#0f1b2d;margin-bottom:.4rem}
+.feature p{color:#4a5568;font-size:.92rem}
+.features a{color:#1f4fd1}
+.loading{display:none;text-align:center;padding:3rem}
+.loading p{color:#4a5568}
+.spinner{width:46px;height:46px;border:4px solid #e3e8ef;border-top:4px solid #1f4fd1;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.hero h1{font-size:2rem}.form-group{flex-direction:column}.trust{flex-direction:column;align-items:center;gap:.6rem}.audit-form{padding:1.5rem}}
+</style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<!--HEADER-->
+<header class="site-header">
+  <div class="sh-inner">
+    <a class="sh-brand" href="index.html">my<span>AI</span></a>
+    <nav aria-label="Main">
+      <ul class="sh-links">
+        <li><a href="services.html" aria-current="page">Services</a></li>
+        <li><a href="work.html">Our work</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog/index.html">Blog</a></li>
+        <li><a class="sh-cta" href="contact.html">Contact us</a></li>
+      </ul>
+    </nav>
+    <button class="sh-toggle" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+<!--/HEADER-->
+
+<div class="hero">
+<h1>Free AI Website Audit</h1>
+<p>See how your website scores on the basics Google looks at, with a clear list of what to fix. Takes about 30 seconds, no signup.</p>
+</div>
+
+<div class="audit-form" id="auditForm">
+<div class="form-group">
+<input type="url" id="urlInput" placeholder="Enter your website URL (e.g. example.com)" required>
+</div>
+<div class="email-group">
+<label for="emailInput">Email (optional: we'll send you a copy of the results with fix suggestions)</label>
+<input type="email" id="emailInput" placeholder="your@email.com">
+</div>
+<button class="audit-btn" onclick="runAudit()">Analyse my website &mdash; free</button>
+<div class="trust">
+<span>&#128274; 100% Free</span>
+<span>&#9889; Instant Results</span>
+<span>&#128202; Clear fixes</span>
+</div>
+</div>
+
+<div class="loading" id="loading">
+<div class="spinner"></div>
+<p>Analysing your website&hellip;</p>
+</div>
+
+<div id="result"></div>
+
+<div class="features">
+<h2>What we check</h2>
+<div class="features-grid">
+<div class="feature"><div class="feature-icon">&#128269;</div><h3>SEO basics</h3><p>Page title, meta description, H1 and H2 headings, canonical URL.</p></div>
+<div class="feature"><div class="feature-icon">&#9889;</div><h3>Speed</h3><p>How long your page takes to load.</p></div>
+<div class="feature"><div class="feature-icon">&#128274;</div><h3>Security</h3><p>Whether your site uses HTTPS.</p></div>
+<div class="feature"><div class="feature-icon">&#128241;</div><h3>Mobile</h3><p>Whether the page is set up for phones (viewport).</p></div>
+<div class="feature"><div class="feature-icon">&#127760;</div><h3>Social sharing</h3><p>Open Graph tags that control how links look when shared.</p></div>
+<div class="feature"><div class="feature-icon">&#128200;</div><h3>Content</h3><p>Amount of text, image alt text and favicon.</p></div>
+</div>
+<p style="text-align:center;color:#4a5568;margin-top:2rem">This free check covers the basics. Our <a href="pricing.html#websites">SEO Audit &amp; Fix</a> goes much deeper and fixes what it finds.</p>
+</div>
+
+
+<!--FOOTER-->
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-about">
+      <div class="sf-brand">my<span>AI</span></div>
+      <p>We bring AI into the everyday processes of traditional businesses, from clinics and restaurants to manufacturers and professional firms.</p>
+      <p><a href="mailto:info@aoeua.com">info@aoeua.com</a></p>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html#automation">AI process implementation</a></li>
+        <li><a href="services.html#websites">Websites &amp; SEO</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="free-audit.html">Free website audit</a></li>
+        <li><a href="roi-calculator.html">ROI calculator</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="work.html">Our work</a></li>
+        <li><a href="blog/index.html">Blog</a></li>
+        <li><a href="book-consultation.html">Book a consultation</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sf-legal">
+    <span>&copy; <span data-year>2026</span> myAI &middot; aoeua.com</span>
+    <span>Questions? <a href="mailto:info@aoeua.com">info@aoeua.com</a></span>
+  </div>
+</footer>
+<!--/FOOTER-->
+
+<script>
+// Client-side audit (simplified version that works on GitHub Pages without backend)
+async function runAudit() {
+  const url = document.getElementById('urlInput').value.trim();
+  const email = document.getElementById('emailInput').value.trim();
+  if (!url) { alert('Please enter a website URL'); return; }
+
+  const fullUrl = url.startsWith('http') ? url : 'https://' + url;
+
+  document.getElementById('auditForm').style.display = 'none';
+  document.getElementById('loading').style.display = 'block';
+  document.getElementById('result').style.display = 'none';
+
+  // Use allorigins proxy to fetch the page (works from client-side)
+  try {
+    const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(fullUrl);
+    const startTime = performance.now();
+    const response = await fetch(proxyUrl, { signal: AbortSignal.timeout(15000) });
+    const loadTime = ((performance.now() - startTime) / 1000).toFixed(1);
+    const html = await response.text();
+
+    const audit = analyzeHTML(html, fullUrl, parseFloat(loadTime));
+
+    // If email provided, send lead to our email
+    if (email) {
+      sendLead(email, fullUrl, audit.score);
+    }
+
+    showResults(audit, fullUrl);
+  } catch (e) {
+    showError(fullUrl);
+  }
+}
+
+function analyzeHTML(html, url, loadTime) {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, 'text/html');
+
+  let score = 100;
+  const issues = [], warnings = [], good = [];
+
+  // Title
+  const title = doc.querySelector('title')?.textContent?.trim() || '';
+  if (!title) { issues.push('Missing title tag'); score -= 15; }
+  else if (title.length < 30) { warnings.push('Title too short (' + title.length + ' chars)'); score -= 5; }
+  else if (title.length > 60) { warnings.push('Title too long (' + title.length + ' chars)'); score -= 3; }
+  else { good.push('Title length optimal (' + title.length + ' chars)'); }
+
+  // Meta description
+  const metaDesc = doc.querySelector('meta[name="description"]')?.content || '';
+  if (!metaDesc) { issues.push('Missing meta description'); score -= 10; }
+  else if (metaDesc.length < 120) { warnings.push('Meta description too short'); score -= 3; }
+  else { good.push('Meta description present'); }
+
+  // H1
+  const h1s = doc.querySelectorAll('h1');
+  if (h1s.length === 0) { issues.push('No H1 heading found'); score -= 10; }
+  else if (h1s.length > 1) { warnings.push('Multiple H1 tags (' + h1s.length + ')'); score -= 3; }
+  else { good.push('Single H1 tag present'); }
+
+  // H2
+  const h2s = doc.querySelectorAll('h2');
+  if (h2s.length > 0) { good.push('Uses H2 subheadings (' + h2s.length + ')'); }
+  else { warnings.push('No H2 headings found'); score -= 3; }
+
+  // Images
+  const imgs = doc.querySelectorAll('img');
+  const noAlt = Array.from(imgs).filter(i => !i.alt);
+  if (noAlt.length > 0) { issues.push(noAlt.length + ' images missing alt text'); score -= Math.min(10, noAlt.length * 2); }
+  else if (imgs.length > 0) { good.push('All images have alt text'); }
+
+  // Viewport
+  if (doc.querySelector('meta[name="viewport"]')) { good.push('Mobile-friendly viewport'); }
+  else { issues.push('Missing viewport meta tag'); score -= 10; }
+
+  // HTTPS
+  if (url.startsWith('https')) { good.push('HTTPS enabled'); }
+  else { issues.push('Not using HTTPS'); score -= 15; }
+
+  // OG tags
+  if (doc.querySelector('meta[property^="og:"]')) { good.push('Open Graph tags present'); }
+  else { warnings.push('Missing Open Graph tags'); score -= 3; }
+
+  // Canonical
+  if (doc.querySelector('link[rel="canonical"]')) { good.push('Canonical URL set'); }
+  else { warnings.push('No canonical URL'); score -= 3; }
+
+  // Favicon
+  if (doc.querySelector('link[rel*="icon"]')) { good.push('Favicon present'); }
+  else { warnings.push('No favicon'); score -= 2; }
+
+  // Load time
+  if (loadTime < 2) { good.push('Fast load time (' + loadTime + 's)'); }
+  else if (loadTime < 4) { warnings.push('Moderate load time (' + loadTime + 's)'); score -= 5; }
+  else { issues.push('Slow load time (' + loadTime + 's)'); score -= 10; }
+
+  // Word count
+  const text = doc.body?.textContent || '';
+  const wordCount = text.split(/\s+/).filter(w => w.length > 0).length;
+  if (wordCount < 300) { warnings.push('Thin content (' + wordCount + ' words)'); score -= 5; }
+  else { good.push('Good content length (' + wordCount + ' words)'); }
+
+  score = Math.max(0, Math.min(100, score));
+  const grade = score >= 95 ? 'A+' : score >= 90 ? 'A' : score >= 85 ? 'B+' : score >= 80 ? 'B' : score >= 75 ? 'C+' : score >= 70 ? 'C' : score >= 60 ? 'D' : 'F';
+
+  return { score, grade, issues, warnings, good, loadTime, wordCount, imageCount: imgs.length };
+}
+
+function showError(url) {
+  document.getElementById('loading').style.display = 'none';
+  const box = document.getElementById('result');
+  box.innerHTML = '<div style="text-align:center"><h3 style="color:#b45309;margin-bottom:1rem">We couldn\'t reach that website</h3>'
+    + '<p style="color:#4a5568;margin-bottom:1rem">' + escapeHtml(url) + ' didn\'t respond to our checker. It may block automated tools, or the address may be wrong.</p>'
+    + '<p style="color:#4a5568;margin-bottom:1.5rem">Check the address and try again, or <a href="contact.html">ask us to check it by hand</a>. It\'s free.</p>'
+    + '<button class="audit-btn" style="max-width:300px" onclick="resetAudit()">Try again</button></div>';
+  box.style.display = 'block';
+}
+
+function escapeHtml(t) {
+  return String(t).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+function showResults(audit, url) {
+  document.getElementById('loading').style.display = 'none';
+
+  const color = audit.score >= 80 ? '#15803d' : audit.score >= 60 ? '#d97706' : '#c0392b';
+
+  let html = '<div class="score-display">';
+  html += '<div class="score-big" style="color:' + color + '">' + audit.score + '</div>';
+  html += '<div class="grade-big">Grade: ' + audit.grade + '</div>';
+  html += '<p style="color:#6b7585;margin-top:.5rem">' + escapeHtml(url) + '</p>';
+  html += '</div>';
+
+  if (audit.issues.length > 0) {
+    html += '<div class="category"><h3>Critical Issues (' + audit.issues.length + ')</h3>';
+    audit.issues.forEach(i => html += '<div class="item issue">' + i + '</div>');
+    html += '</div>';
+  }
+  if (audit.warnings.length > 0) {
+    html += '<div class="category"><h3>Warnings (' + audit.warnings.length + ')</h3>';
+    audit.warnings.forEach(w => html += '<div class="item warning">' + w + '</div>');
+    html += '</div>';
+  }
+  if (audit.good.length > 0) {
+    html += '<div class="category"><h3>Passing (' + audit.good.length + ')</h3>';
+    audit.good.forEach(g => html += '<div class="item good">' + g + '</div>');
+    html += '</div>';
+  }
+
+  html += '<div class="upsell">';
+  html += '<h3>Want us to fix these for you?</h3>';
+  html += '<p>Our SEO Audit &amp; Fix goes deeper than this free check and fixes the critical issues, delivered within 24&ndash;48 hours.</p>';
+  html += '<a href="pricing.html#websites">See website fixes &mdash; from &pound;49</a>';
+  html += '</div>';
+
+  html += '<div class="upsell" style="margin-top:1rem">';
+  html += '<h3>Want to automate more of your business?</h3>';
+  html += '<p>Book a 1-to-1 consultation and get a custom AI automation plan.</p>';
+  html += '<a href="book-consultation.html">Book Consultation &mdash; &pound;99</a>';
+  html += '</div>';
+
+  html += '<div style="text-align:center;margin-top:1.5rem">';
+  html += '<button class="audit-btn" style="max-width:300px" onclick="resetAudit()">Audit Another Site</button>';
+  html += '</div>';
+
+  document.getElementById('result').innerHTML = html;
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetAudit() {
+  document.getElementById('auditForm').style.display = 'block';
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('urlInput').value = '';
+}
+
+function sendLead(email, url, score) {
+  if (!window.myaiSend) return;
+  window.myaiSend({
+    _subject: 'Free audit lead: ' + url + ' (score ' + score + ')',
+    email: email, website: url, score: score + '/100'
+  }).catch(function () {});
+}
+</script>
+
+
+
+<script src="assets/site.js"></script>
+<script src="accessibility.js"></script>
+</body>
+</html>

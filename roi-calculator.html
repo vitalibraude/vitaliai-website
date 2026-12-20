@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROI Calculator: Is a Website Audit Worth It? | myAI</title>
+<meta name="description" content="Free ROI calculator. Find out how much revenue you're losing from website issues and how much you could gain from a professional audit.">
+<link rel="canonical" href="https://aoeua.com/roi-calculator.html">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;background:#fff;color:#0f1b2d;min-height:100vh;line-height:1.6}
+.hero{text-align:center;padding:8rem 1.5rem 3rem;background:linear-gradient(180deg,#eaf0fd,#fff);border-bottom:1px solid #e3e8ef}
+.hero h1{font-size:2.5rem;font-weight:800;margin-bottom:1rem;line-height:1.2}
+.hero h1 span{color:#1f4fd1}
+.hero p{color:#4a5568;font-size:1.1rem;max-width:640px;margin:0 auto}
+.calculator{max-width:700px;margin:-1.5rem auto 2rem;padding:2rem;background:#fff;border:1px solid #e3e8ef;border-radius:14px;box-shadow:0 8px 24px rgba(15,27,45,.08);position:relative}
+.calc-section{margin-bottom:2rem}
+.calc-section h3{color:#1f4fd1;font-size:.9rem;margin-bottom:1rem;text-transform:uppercase;letter-spacing:1px}
+.input-group{margin-bottom:1.1rem}
+.input-group label{display:block;color:#2f3a4b;font-size:.9rem;margin-bottom:.35rem;font-weight:600}
+.input-group input,.input-group select{width:100%;padding:.75rem .95rem;border:1px solid #cfd6e0;border-radius:8px;background:#fff;color:#0f1b2d;font-size:1rem}
+.input-group input:focus,.input-group select:focus{outline:none;border-color:#1f4fd1;box-shadow:0 0 0 3px #eaf0fd}
+.input-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.calc-btn{width:100%;padding:.95rem;background:#1f4fd1;color:#fff;border:none;border-radius:8px;font-size:1.05rem;font-weight:700;cursor:pointer;margin-top:.5rem}
+.calc-btn:hover{background:#173c9e}
+.results{display:none;max-width:700px;margin:2rem auto 4rem;padding:0 1.5rem}
+.results h2{text-align:center;font-size:1.8rem;margin-bottom:2rem}
+.result-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.5rem}
+.result-card{background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:1.5rem;text-align:center}
+.result-card.negative{border-color:#f5b5b5;background:#fef6f6}
+.result-card.positive{border-color:#a7e3bd;background:#f3fbf6}
+.result-card .label{color:#4a5568;font-size:.85rem;margin-bottom:.4rem}
+.result-card .value{font-size:2rem;font-weight:800}
+.result-card.negative .value{color:#c0392b}
+.result-card.positive .value{color:#15803d}
+.result-card .sub{color:#6b7585;font-size:.8rem;margin-top:.3rem}
+.result-summary{background:#f5f7fa;border:1px solid #e3e8ef;border-radius:14px;padding:2rem;text-align:center;margin-bottom:1.5rem}
+.result-summary .big-number{font-size:2.8rem;font-weight:800;color:#1f4fd1}
+.result-summary p{color:#4a5568;margin-top:.5rem}
+.cta-box{text-align:center;padding:2rem;background:#1f4fd1;border-radius:14px;color:#fff}
+.cta-box h3{color:#fff;margin-bottom:.5rem}
+.cta-box p{color:#dbe5ff;margin-bottom:1.25rem}
+.cta-btn{display:inline-block;padding:.8rem 1.6rem;background:#fff;color:#1f4fd1;text-decoration:none;border-radius:8px;font-weight:700;margin:.3rem}
+.cta-btn.secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
+@media(max-width:640px){.input-row,.result-cards{grid-template-columns:1fr}.hero h1{font-size:2rem}}
+</style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<!--HEADER-->
+<header class="site-header">
+  <div class="sh-inner">
+    <a class="sh-brand" href="index.html">my<span>AI</span></a>
+    <nav aria-label="Main">
+      <ul class="sh-links">
+        <li><a href="services.html" aria-current="page">Services</a></li>
+        <li><a href="work.html">Our work</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog/index.html">Blog</a></li>
+        <li><a class="sh-cta" href="contact.html">Contact us</a></li>
+      </ul>
+    </nav>
+    <button class="sh-toggle" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+<!--/HEADER-->
+
+<section class="hero">
+<h1>Website <span>ROI Calculator</span></h1>
+<p>Find out how much money your website issues are costing you &mdash; and how much you could gain from fixing them.</p>
+</section>
+
+<div class="calculator">
+<div class="calc-section">
+<h3>Your Business</h3>
+<div class="input-row">
+<div class="input-group">
+<label>Monthly website visitors</label>
+<input type="number" id="visitors" value="500" min="0">
+</div>
+<div class="input-group">
+<label>Average customer value (&pound;)</label>
+<input type="number" id="customerValue" value="200" min="0">
+</div>
+</div>
+<div class="input-row">
+<div class="input-group">
+<label>Current conversion rate (%)</label>
+<input type="number" id="conversionRate" value="2" min="0" max="100" step="0.1">
+</div>
+<div class="input-group">
+<label>Industry</label>
+<select id="industry">
+<option value="1.5">Dental / Healthcare</option>
+<option value="1.2">Legal / Professional</option>
+<option value="2.0" selected>Trades (Plumber, Electrician)</option>
+<option value="1.8">Beauty / Wellness</option>
+<option value="2.5">Restaurant / Hospitality</option>
+<option value="1.3">Financial Services</option>
+<option value="2.2">Fitness / Gym</option>
+<option value="1.7">Other</option>
+</select>
+</div>
+</div>
+</div>
+
+<div class="calc-section">
+<h3>Your Website Issues</h3>
+<div class="input-row">
+<div class="input-group">
+<label>Page load time (seconds)</label>
+<input type="number" id="loadTime" value="5" min="0" step="0.1">
+</div>
+<div class="input-group">
+<label>Mobile-friendly?</label>
+<select id="mobileFriendly">
+<option value="no">No &mdash; Not mobile optimised</option>
+<option value="partial">Partial &mdash; Some issues</option>
+<option value="yes">Yes &mdash; Fully responsive</option>
+</select>
+</div>
+</div>
+<div class="input-row">
+<div class="input-group">
+<label>Has SSL (HTTPS)?</label>
+<select id="hasSSL">
+<option value="no">No</option>
+<option value="yes" selected>Yes</option>
+</select>
+</div>
+<div class="input-group">
+<label>SEO optimised?</label>
+<select id="seoOptimised">
+<option value="no" selected>No &mdash; Basic or no SEO</option>
+<option value="partial">Partial &mdash; Some basics done</option>
+<option value="yes">Yes &mdash; Fully optimised</option>
+</select>
+</div>
+</div>
+</div>
+
+<button class="calc-btn" onclick="calculate()">Calculate My ROI &rarr;</button>
+</div>
+
+<div class="results" id="results">
+<h2>Your Website ROI Analysis</h2>
+
+<div class="result-cards">
+<div class="result-card negative">
+<div class="label">Revenue You're Losing Monthly</div>
+<div class="value" id="revenueLost">&pound;0</div>
+<div class="sub">From website issues</div>
+</div>
+<div class="result-card positive">
+<div class="value" id="revenueGain">&pound;0</div>
+<div class="label">Potential Monthly Revenue Gain</div>
+<div class="sub">After fixing issues</div>
+</div>
+<div class="result-card negative">
+<div class="label">Annual Revenue Lost</div>
+<div class="value" id="annualLoss">&pound;0</div>
+<div class="sub">12 months of lost growth</div>
+</div>
+<div class="result-card positive">
+<div class="label">ROI on &pound;49 Audit</div>
+<div class="value" id="roiPercent">0%</div>
+<div class="sub">Return on investment</div>
+</div>
+</div>
+
+<div class="result-summary">
+<div class="big-number" id="paybackDays">0 days</div>
+<p>Time to pay back a &pound;49 audit investment</p>
+</div>
+
+<div class="cta-box">
+<h3>Ready to Stop Losing Money?</h3>
+<p>Get your free website audit now, or let us fix the critical issues for you from &pound;49.</p>
+<a href="/free-audit.html" class="cta-btn">Free Audit</a>
+<a href="pricing.html#websites" class="cta-btn secondary">SEO Audit &amp; Fix &mdash; &pound;49</a>
+</div>
+</div>
+
+<!--FOOTER-->
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-about">
+      <div class="sf-brand">my<span>AI</span></div>
+      <p>We bring AI into the everyday processes of traditional businesses, from clinics and restaurants to manufacturers and professional firms.</p>
+      <p><a href="mailto:info@aoeua.com">info@aoeua.com</a></p>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html#automation">AI process implementation</a></li>
+        <li><a href="services.html#websites">Websites &amp; SEO</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="free-audit.html">Free website audit</a></li>
+        <li><a href="roi-calculator.html">ROI calculator</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="work.html">Our work</a></li>
+        <li><a href="blog/index.html">Blog</a></li>
+        <li><a href="book-consultation.html">Book a consultation</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sf-legal">
+    <span>&copy; <span data-year>2026</span> myAI &middot; aoeua.com</span>
+    <span>Questions? <a href="mailto:info@aoeua.com">info@aoeua.com</a></span>
+  </div>
+</footer>
+<!--/FOOTER-->
+
+<script>
+function calculate() {
+    const visitors = parseInt(document.getElementById('visitors').value) || 0;
+    const customerValue = parseInt(document.getElementById('customerValue').value) || 0;
+    const conversionRate = parseFloat(document.getElementById('conversionRate').value) || 0;
+    const loadTime = parseFloat(document.getElementById('loadTime').value) || 0;
+    const mobileFriendly = document.getElementById('mobileFriendly').value;
+    const hasSSL = document.getElementById('hasSSL').value;
+    const seoOptimised = document.getElementById('seoOptimised').value;
+
+    // Calculate current revenue
+    const currentCustomers = visitors * (conversionRate / 100);
+    const currentRevenue = currentCustomers * customerValue;
+
+    // Calculate lost visitors from speed
+    let speedLoss = 0;
+    if (loadTime > 3) speedLoss = Math.min((loadTime - 3) * 0.07, 0.5); // 7% per second over 3s, max 50%
+
+    // Mobile loss
+    let mobileLoss = 0;
+    if (mobileFriendly === 'no') mobileLoss = 0.35; // 35% of mobile visitors bounce
+    else if (mobileFriendly === 'partial') mobileLoss = 0.15;
+
+    // SSL loss
+    let sslLoss = hasSSL === 'no' ? 0.15 : 0;
+
+    // SEO traffic potential
+    let seoMultiplier = 1;
+    if (seoOptimised === 'no') seoMultiplier = 2.5; // Could get 2.5x traffic with SEO
+    else if (seoOptimised === 'partial') seoMultiplier = 1.5;
+
+    // Total effective loss rate
+    const totalLossRate = Math.min(speedLoss + mobileLoss * 0.62 + sslLoss, 0.7); // 62% of traffic is mobile
+
+    // Conversion improvement from fixes
+    const improvedConvRate = conversionRate * (1 + totalLossRate); // Recovery adds back the lost conversions
+    const improvedVisitors = visitors * seoMultiplier;
+    const improvedCustomers = improvedVisitors * (improvedConvRate / 100);
+    const improvedRevenue = improvedCustomers * customerValue;
+
+    // Revenue lost and gained
+    const revenueLost = Math.round(currentRevenue * totalLossRate);
+    const revenueGain = Math.round(improvedRevenue - currentRevenue);
+    const annualLoss = revenueLost * 12;
+    const auditCost = 49;
+    const roi = revenueGain > 0 ? Math.round((revenueGain / auditCost) * 100) : 0;
+    const paybackDays = revenueGain > 0 ? Math.max(1, Math.round((auditCost / revenueGain) * 30)) : 999;
+
+    // Display results
+    document.getElementById('revenueLost').textContent = '\u00A3' + revenueLost.toLocaleString();
+    document.getElementById('revenueGain').textContent = '\u00A3' + revenueGain.toLocaleString();
+    document.getElementById('annualLoss').textContent = '\u00A3' + annualLoss.toLocaleString();
+    document.getElementById('roiPercent').textContent = roi.toLocaleString() + '%';
+    document.getElementById('paybackDays').textContent = paybackDays < 30 ? paybackDays + ' days' : Math.round(paybackDays/30) + ' months';
+
+    document.getElementById('results').style.display = 'block';
+    document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+
+
+
+<script src="assets/site.js"></script>
+<script src="accessibility.js"></script>
+</body>
+</html>
